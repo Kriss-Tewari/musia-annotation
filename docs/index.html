@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIA · Story Illustration Evaluation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ Welcome / sign-in ============ -->
+<section id="welcome" class="screen" hidden>
+  <div class="welcome-card">
+    <p class="eyebrow">MUSIA shared task · Human evaluation</p>
+    <h1 id="welcome-title">English Story Illustration</h1>
+    <p class="lede">For each story, read the text, then look at each system's sequence of illustrations
+      and score it from <b>1 (poor)</b> to <b>5 (excellent)</b> on three criteria. Systems are anonymised and shown in a
+      different random order for every story.</p>
+
+    <div class="rubric" id="rubric"></div>
+
+    <form id="signin">
+      <label for="annotator">Your name (used to keep your ratings together)</label>
+      <div class="row">
+        <input id="annotator" autocomplete="name" placeholder="e.g. Ishita Mandal" required minlength="2">
+        <button class="btn primary" type="submit">Start annotating</button>
+      </div>
+      <p class="hint" id="mode-hint"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ Main annotation view ============ -->
+<section id="app" class="screen" hidden>
+  <header class="topbar">
+    <button class="icon-btn only-mobile" id="toggle-list" aria-label="Story list">☰</button>
+    <div class="brand" id="brand">MUSIA</div>
+    <div class="progress-wrap" title="Stories fully rated">
+      <div class="progress"><div class="bar" id="progress-bar"></div></div>
+      <span id="progress-text">0 / 0</span>
+    </div>
+    <div class="spacer"></div>
+    <span class="sync" id="sync-status"></span>
+    <button class="btn ghost" id="btn-guide">Guidelines</button>
+    <button class="btn ghost" id="btn-csv">Download CSV</button>
+    <button class="btn ghost" id="btn-user" title="Switch annotator"></button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar">
+      <div class="side-head">Stories</div>
+      <ol id="story-list"></ol>
+    </nav>
+
+    <main class="main" id="main">
+      <div class="story-head">
+        <div>
+          <p class="eyebrow" id="story-pos"></p>
+          <h2 id="story-id"></h2>
+        </div>
+        <div class="nav-btns">
+          <button class="btn ghost" id="btn-prev">← Previous</button>
+          <button class="btn ghost" id="btn-skip">Next →</button>
+        </div>
+      </div>
+
+      <article class="story-text" id="story-text"></article>
+      <button class="link-btn" id="toggle-text">Show full story</button>
+
+      <div id="systems"></div>
+
+      <footer class="save-bar">
+        <span id="missing-msg" class="hint"></span>
+        <button class="btn primary" id="btn-save">Save &amp; next story</button>
+      </footer>
+    </main>
+  </div>
+</section>
+
+<!-- ============ Lightbox ============ -->
+<div id="lightbox" class="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" aria-label="Previous image">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next image">›</button>
+</div>
+
+<!-- ============ Guidelines dialog ============ -->
+<dialog id="guide">
+  <h3>Scoring guidelines</h3>
+  <div class="rubric" id="rubric2"></div>
+  <ul class="tips">
+    <li>Judge each system's <b>whole sequence</b> of images for the story, not just the best image.</li>
+    <li>Click any image to enlarge it; use ← / → to move through the sequence.</li>
+    <li>Your ratings save in this browser as you go. Press <b>Save &amp; next</b> to submit a story.</li>
+    <li>You can come back to any story from the list on the left and change your scores.</li>
+  </ul>
+  <form method="dialog"><button class="btn primary">Got it</button></form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+name: Build data & deploy annotation site
+
+on:
+  workflow_dispatch:
+    inputs:
+      all_stories:
+        description: "Annotate every English story found (ignore config/story_list.txt)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["docs/**", "config/**", "scripts/**", ".github/workflows/deploy.yml"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install gdown pillow cryptography
+
+      # Team zips are ~600 MB in total; cache them so later deploys are fast.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/zips
+          key: zips-${{ hashFiles('config/runs.json') }}-${{ vars.STORIES_ZIP_DRIVE_ID }}
+
+      - name: Download submissions and build manifest
+        env:
+          STORIES_ZIP: ${{ vars.STORIES_ZIP_DRIVE_ID }}
+          STORIES_ZIP_PASSWORD: ${{ secrets.STORIES_ZIP_PASSWORD }}
+        run: |
+          if [ -f docs/data/manifest.json ]; then echo "docs/data/manifest.json is committed - using it as-is"; exit 0; fi
+          ARGS=""
+          if [ "${{ inputs.all_stories }}" != "true" ] && [ -f config/story_list.txt ]; then ARGS="$ARGS --story-list config/story_list.txt"; fi
+          if [ -n "$STORIES_ZIP" ]; then ARGS="$ARGS --stories-zip $STORIES_ZIP";
+          elif [ -f config/English_Testing.zip ]; then ARGS="$ARGS --stories-zip config/English_Testing.zip"; fi
+          python scripts/prepare_data.py $ARGS
+          du -sh docs/data
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

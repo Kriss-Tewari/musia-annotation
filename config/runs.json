@@ -1,0 +1,13 @@
+{
+  "_comment": "The 8 team submissions uploaded by irel.iitbhu@gmail.com to 'Upload Submission File (.zip file) (File responses)'. 'code' is what annotators' ratings are stored under; 'name' is only shown in exports.",
+  "runs": [
+    {"code": "S1", "name": "JU Team MCSE-I_run1",  "drive_id": "1oaTuQbjmZrzv4kAhwEvlfnBkX6yeIzsq", "file": "JU Team MCSE-I_run1 - Rik Patra.zip"},
+    {"code": "S2", "name": "NLPFusion-run1",       "drive_id": "1HQcw4UhSCFpKGjwd4cakEfGN21yDQF4X", "file": "NLPFusion-run1 - sharal coelho.zip"},
+    {"code": "S3", "name": "NLPFusion-run2",       "drive_id": "1MaOuhFkUVu3BxD1FaC8G6EINPo5nLUmI", "file": "NLPFusion-run2 - sharal coelho.zip"},
+    {"code": "S4", "name": "NLPFusion-run3",       "drive_id": "1qUxy097gEUJPRz15SE9RMPuANNOuYa8P", "file": "NLPFusion-run3 - sharal coelho.zip"},
+    {"code": "S5", "name": "NLPFusion-run4",       "drive_id": "13dYWxBaz1wZIbyHFtCxy8SU81MVNa_JG", "file": "NLPFusion-run4 - sharal coelho.zip"},
+    {"code": "S6", "name": "Retriever-run1",       "drive_id": "1CYlNtqikokQHFkM51gX3QzAn9xGItJ4N", "file": "Retriever-run1 - 2024 11047.zip"},
+    {"code": "S7", "name": "team_meoooorun1",      "drive_id": "1bl6bAfebs4f5dMwOVfDh3WawtpPr5zii", "file": "team_meoooorun1 - Mrinmoy Sadhukhan.zip"},
+    {"code": "S8", "name": "Nandini_Divya_run1",   "drive_id": "1FWonpaSf6lW6Q90s1z7llVjbJmrUvbnf", "file": "Nandini Divya_run1 - Nandini Sharma.zip"}
+  ]
+}
