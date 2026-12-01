@@ -12,16 +12,20 @@ on:
     paths: ["docs/**", "config/**", "scripts/**", ".github/workflows/deploy.yml"]
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  # English test stories: password-protected zip on Drive (shared by link).
+  # The password comes from the repository secret STORIES_ZIP_PASSWORD.
+  STORIES_ZIP_DRIVE_ID: 1VvK2SniOnARLbNIJsfF3BH1PYNw4ZrNg
+  STORIES_ZIP_PASSWORD: ${{ secrets.STORIES_ZIP_PASSWORD }}
+
 jobs:
-  build:
+  build-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,32 +40,22 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .cache/zips
-          key: zips-${{ hashFiles('config/runs.json') }}-${{ vars.STORIES_ZIP_DRIVE_ID }}
+          key: zips-${{ hashFiles('config/runs.json') }}-v2
 
       - name: Download submissions and build manifest
-        env:
-          STORIES_ZIP: ${{ vars.STORIES_ZIP_DRIVE_ID }}
-          STORIES_ZIP_PASSWORD: ${{ secrets.STORIES_ZIP_PASSWORD }}
         run: |
           if [ -f docs/data/manifest.json ]; then echo "docs/data/manifest.json is committed - using it as-is"; exit 0; fi
           ARGS=""
-          if [ "${{ inputs.all_stories }}" != "true" ] && [ -f config/story_list.txt ]; then ARGS="$ARGS --story-list config/story_list.txt"; fi
-          if [ -n "$STORIES_ZIP" ]; then ARGS="$ARGS --stories-zip $STORIES_ZIP";
-          elif [ -f config/English_Testing.zip ]; then ARGS="$ARGS --stories-zip config/English_Testing.zip"; fi
+          if [ "${{ inputs.all_stories }}" != "true" ] && [ -f config/story_list.txt ]; then ARGS="--story-list config/story_list.txt"; fi
+          if [ -n "$STORIES_ZIP_PASSWORD" ]; then ARGS="$ARGS --stories-zip $STORIES_ZIP_DRIVE_ID";
+          else echo "::warning::Secret STORIES_ZIP_PASSWORD not set - building without story texts"; fi
           python scripts/prepare_data.py $ARGS
           du -sh docs/data
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: docs
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          force_orphan: true
+          enable_jekyll: false

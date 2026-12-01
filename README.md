@@ -24,7 +24,7 @@ config/stories/           put eng_story_XXXX.txt story texts here
 ## Setup (about 15 minutes, one time)
 
 ### 1. Put the repo on GitHub
-Create a new repository, for example `irel-iitbhu/musia-annotation`, and push this folder to it.
+Already done: https://github.com/Kriss-Tewari/musia-annotation
 
 ```bash
 cd musia-annotate
@@ -34,18 +34,14 @@ git remote add origin https://github.com/<you>/musia-annotation.git
 git push -u origin main
 ```
 
-### 2. Story texts: add the password as a secret
-The English test stories are already in the repo as `config/English_Testing.zip`. The zip stays encrypted. The build workflow unlocks it using a repository secret, so the password is never written into the repo.
+### 2. Story texts: add the zip password as a secret
+The workflow downloads the password-protected `English_Testing.zip` from Drive (file `1VvK2SniOnARLbNIJsfF3BH1PYNw4ZrNg`) and unlocks it during the build. The password is never stored in the repo.
 
-Go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `STORIES_ZIP_PASSWORD` and set the value to the zip password.
-
-The zip has stories for all 39 annotated stories. It also has `eng_story_0001`, which no team submitted, so the site leaves it out.
-
-> Once deployed, the story texts and images can be read by anyone who has the site URL.
+Go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `STORIES_ZIP_PASSWORD` and set the value to the zip password. Then re-run the workflow.
 
 ### 3. Turn on Pages and build
-1. Go to **Settings → Pages → Source** and choose **GitHub Actions**.
-2. Go to **Actions → "Build data & deploy annotation site" → Run workflow**.
+1. Every push to `main` runs **Actions → "Build data & deploy annotation site"**. You can also start it by hand with **Run workflow**. It builds the site and publishes it to the `gh-pages` branch.
+2. Go to **Settings → Pages** and check that the source is **Deploy from a branch → `gh-pages` / root**.
 
 The workflow downloads the 8 team zips from Drive. It keeps only the English images, shrinks them to 768 px JPEG and publishes the site. Your site will be at `https://<you>.github.io/musia-annotation/`.
 
