@@ -5,7 +5,7 @@ window.MUSIA_CONFIG = {
   // Google Apps Script web-app URL (see apps_script/README in the main README).
   // Leave empty to run in "offline" mode: ratings are kept in the browser and
   // annotators send you the CSV from the "Download CSV" button instead.
-  appsScriptUrl: "",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbz9b4nFtYh65iiUv-tzLRPDgck4krbOLJ0NLsA-bFrlnQpMS11mjOFHzLG-dBO1hnlA/exec",
 
   // Optional: restrict annotators to specific stories.
   // { "annotator name (lower-case)": ["eng_story_0006", "eng_story_0011", ...] }
